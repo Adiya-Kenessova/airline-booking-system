@@ -8,10 +8,9 @@ SkyRoute is a PostgreSQL application for a small airline. Passengers search flig
 
 | Student | Group | Main area |
 | --- | --- | --- |
-| Student 1 |  | Schema, constraints, normalization (`sql/01_schema.sql`) |
-| Student 2 |  | Test data, queries, views and indexes (`sql/03`-`05`, `sql/07`, `sql/08`) |
-| Student 3 |  | Triggers, functions, procedure, tests (`sql/02`, `sql/06`, `sql/09`) |
-| Student 4 |  | Flask backend, API and web interface (`web/`, `tests/`) |
+| Uldana |  | Schema, constraints, normalization (`sql/01_schema.sql`) |
+| Banu |  | Test data, queries, views and indexes (`sql/03`-`05`, `sql/07`, `sql/08`) |
+| Adiya |  | Triggers, functions, procedure, tests (`sql/02`, `sql/06`, `sql/09`, `web/`, `tests/`) |
 
 ## Technology stack
 
