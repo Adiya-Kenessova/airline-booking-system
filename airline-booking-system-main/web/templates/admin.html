@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="stats">
+    <div class="card">Confirmed<b>{{ totals.confirmed }}</b></div>
+    <div class="card">Pending<b>{{ totals.pending }}</b></div>
+    <div class="card">Cancelled<b>{{ totals.cancelled }}</b></div>
+    <div class="card">Revenue<b>{{ totals.revenue|money }}</b></div>
+</section>
+
+<section class="card">
+    <form method="post" action="{{ url_for('admin_expire') }}">
+        <button class="btn btn-danger">Cancel pending bookings older than 3 days</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Top routes by revenue</h2>
+    <table>
+        <tr><th>Route</th><th>Flights</th><th>Confirmed bookings</th><th>Revenue</th></tr>
+        {% for r in routes %}
+        <tr><td>{{ r.route }}</td><td>{{ r.flights }}</td><td>{{ r.confirmed_bookings }}</td><td>{{ r.revenue|money }}</td></tr>
+        {% endfor %}
+    </table>
+</section>
+
+<section class="card">
+    <h2>Latest status changes</h2>
+    <table>
+        <tr><th>Log</th><th>Booking</th><th>Passenger</th><th>From</th><th>To</th><th>Time</th></tr>
+        {% for l in logs %}
+        <tr>
+            <td>{{ l.log_id }}</td>
+            <td><a href="{{ url_for('booking', booking_id=l.booking_id) }}">#{{ l.booking_id }}</a></td>
+            <td>{{ l.full_name }}</td>
+            <td>{{ l.old_status or '—' }}</td>
+            <td>{{ l.new_status }}</td>
+            <td>{{ l.changed_at|dt }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h1>{{ flight.origin_city }} ({{ flight.origin_code }}) → {{ flight.destination_city }} ({{ flight.destination_code }})</h1>
+    <div class="facts">
+        <div>Flight<b>#{{ flight.flight_id }}</b></div>
+        <div>Departure<b>{{ flight.departure_time|dt }}</b></div>
+        <div>Arrival<b>{{ flight.arrival_time|dt }}</b></div>
+        <div>Aircraft<b>{{ flight.model }}</b></div>
+        <div>Free seats<b>{{ flight.seats_free }} / {{ flight.total_seats }}</b></div>
+        <div>Fare<b>{{ flight.base_price|money }}</b></div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Passenger details</h2>
+    {% for e in errors %}<p class="error">{{ e }}</p>{% endfor %}
+    <form method="post" class="form-grid">
+        <label>Full name <input name="full_name" value="{{ form.full_name }}" required></label>
+        <label>Passport number <input name="passport_num" value="{{ form.passport_num }}" required></label>
+        <label>Email <input type="email" name="email" value="{{ form.email }}"></label>
+        <label>Phone <input name="phone" value="{{ form.phone }}" placeholder="+77011234567"></label>
+        <label>Seat
+            <select name="seat_number" required>
+                <option value="">Choose a seat</option>
+                {% for s in seats %}<option {% if form.seat_number == s.seat_number %}selected{% endif %}>{{ s.seat_number }}</option>{% endfor %}
+            </select>
+        </label>
+        <div><button class="btn">Book for {{ flight.base_price|money }}</button></div>
+    </form>
+</section>
+{% endblock %}

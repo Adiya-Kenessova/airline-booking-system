@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h1>Find your flight</h1>
+    <form method="get" class="search-form">
+        <label>From <input name="origin" list="airports" placeholder="ALA" maxlength="3" value="{{ origin }}" required></label>
+        <label>To <input name="destination" list="airports" placeholder="DXB" maxlength="3" value="{{ destination }}" required></label>
+        <button class="btn">Search flights</button>
+        <datalist id="airports"></datalist>
+    </form>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+</section>
+
+{% if flights is not none %}
+<section class="card">
+    <h2>Flights {{ origin }} → {{ destination }}</h2>
+    <table>
+        <tr><th>Flight</th><th>Departure</th><th>Arrival</th><th>Aircraft</th><th>Free seats</th><th>Price</th><th></th></tr>
+        {% for f in flights %}
+        <tr>
+            <td>#{{ f.flight_id }}</td>
+            <td>{{ f.departure_time|dt }}</td>
+            <td>{{ f.arrival_time|dt }}</td>
+            <td>{{ f.model }}</td>
+            <td>{{ f.available_seats }}</td>
+            <td>{{ f.base_price|money }}</td>
+            <td><a class="btn btn-small" href="{{ url_for('flight', flight_id=f.flight_id) }}">Select</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7">No upcoming flights on this route.</td></tr>
+        {% endfor %}
+    </table>
+</section>
+{% endif %}
+
+<section class="card">
+    <h2>Next departures</h2>
+    <div class="grid">
+        {% for f in upcoming %}
+        <a class="tile" href="{{ url_for('flight', flight_id=f.flight_id) }}">
+            <b>{{ f.origin_code }} → {{ f.destination_code }}</b>
+            <span class="muted">{{ f.origin_city }} – {{ f.destination_city }}</span>
+            <span>{{ f.departure_time|dt }}</span>
+            <span>{{ f.base_price|money }} · {{ f.seats_free }} seats left</span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

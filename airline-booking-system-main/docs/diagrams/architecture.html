@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Architecture</title>
+<style>
+    body { margin: 0; background: #fff; font-family: "Liberation Sans", Arial, sans-serif; color: #111827; }
+    .canvas { position: relative; width: 1200px; height: 520px; }
+    svg { position: absolute; inset: 0; }
+    .box { box-sizing: border-box; position: absolute; border: 2px solid #1f3b63; border-radius: 8px; background: #f8fafc; padding: 10px 12px; font-size: 14px; }
+    .box h3 { margin: 0 0 8px; font-size: 17px; text-align: center; color: #1f3b63; }
+    .box ul { margin: 0; padding-left: 18px; }
+    .box li { margin: 2px 0; }
+    .group { position: absolute; border: 2px dashed #94a3b8; border-radius: 10px; }
+    .group span { position: absolute; top: -12px; left: 14px; background: #fff; padding: 0 6px; font-weight: 700; color: #475569; font-size: 14px; }
+    .arrow-label { font-size: 13px; fill: #1f2937; }
+</style>
+</head>
+<body>
+<div class="canvas">
+<svg width="1200" height="520">
+    <defs>
+        <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+            <path d="M0,0 L10,5 L0,10 z" fill="#1f3b63"/>
+        </marker>
+    </defs>
+    <line x1="262" y1="230" x2="338" y2="230" stroke="#1f3b63" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="338" y1="290" x2="262" y2="290" stroke="#1f3b63" stroke-width="2" marker-end="url(#a)"/>
+    <text class="arrow-label" x="268" y="220">HTTP</text>
+    <text class="arrow-label" x="268" y="312">HTML/JSON</text>
+
+    <line x1="752" y1="230" x2="838" y2="230" stroke="#1f3b63" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="838" y1="290" x2="752" y2="290" stroke="#1f3b63" stroke-width="2" marker-end="url(#a)"/>
+    <text class="arrow-label" x="760" y="220">SQL (psycopg 3)</text>
+    <text class="arrow-label" x="768" y="312">rows / errors</text>
+</svg>
+
+<div class="box" style="left:20px; top:150px; width:215px;">
+    <h3>Browser</h3>
+    <ul>
+        <li>Jinja2 HTML pages</li>
+        <li>HTML forms (GET/POST)</li>
+        <li>app.js: fetch /api/airports</li>
+        <li>style.css</li>
+    </ul>
+</div>
+
+<div class="group" style="left:340px; top:30px; width:410px; height:460px;"><span>Flask application (Python 3)</span></div>
+<div class="box" style="left:360px; top:60px; width:370px;">
+    <h3>app.py</h3>
+    <ul>
+        <li>pages: search, flight, booking, manage booking</li>
+        <li>staff login and dashboard</li>
+        <li>JSON API: /api/flights, /api/bookings</li>
+        <li>input validation (regex rules)</li>
+        <li>session-based access control</li>
+        <li>error handlers (403, 404, 409, 503)</li>
+    </ul>
+</div>
+<div class="box" style="left:360px; top:300px; width:370px;">
+    <h3>db.py</h3>
+    <ul>
+        <li>psycopg 3 connection per request</li>
+        <li>query(): run SQL with parameters</li>
+        <li>maps database errors to BookingError / DatabaseDown</li>
+    </ul>
+</div>
+
+<div class="group" style="left:840px; top:70px; width:340px; height:250px;"><span>PostgreSQL 17 (local or Docker)</span></div>
+<div class="box" style="left:860px; top:100px; width:300px;">
+    <h3>PostgreSQL database</h3>
+    <ul>
+        <li>6 tables with PK, FK, CHECK</li>
+        <li>partial UNIQUE indexes</li>
+        <li>3 triggers</li>
+        <li>PL/pgSQL functions + procedure</li>
+        <li>3 views, 3 indexes</li>
+        <li>volume airline-db-data</li>
+    </ul>
+</div>
+<div class="box" style="left:860px; top:360px; width:300px;">
+    <h3>SQL scripts (sql/)</h3>
+    <ul><li>01-07 loaded by scripts/init_db.py</li><li>08-10 queries, tests, benchmark</li></ul>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SkyRoute Booking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+    <div class="container topbar-inner">
+        <a class="brand" href="{{ url_for('index') }}">SkyRoute</a>
+        <nav>
+            <a href="{{ url_for('index') }}">Search</a>
+            <a href="{{ url_for('manage') }}">Manage booking</a>
+            {% if session.passenger_id %}<a href="{{ url_for('my_bookings') }}">My bookings</a>{% endif %}
+            {% if session.is_admin %}<a href="{{ url_for('admin') }}">Dashboard</a>{% else %}<a href="{{ url_for('admin_login') }}">Staff</a>{% endif %}
+            {% if session.passenger_id or session.is_admin %}
+            <form method="post" action="{{ url_for('logout') }}" class="inline"><button class="link">Sign out</button></form>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+<main class="container">
+    {% for message in get_flashed_messages() %}<div class="alert">{{ message }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

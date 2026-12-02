@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h1>Booking #{{ booking.booking_id }} <span class="badge {{ booking.status|lower }}">{{ booking.status }}</span></h1>
+    <div class="facts">
+        <div>Passenger<b>{{ booking.full_name }}</b></div>
+        <div>Route<b>{{ booking.origin_code }} → {{ booking.destination_code }}</b></div>
+        <div>Flight<b>#{{ booking.flight_id }}</b></div>
+        <div>Departure<b>{{ booking.departure_time|dt }}</b></div>
+        <div>Seat<b>{{ booking.seat_number }}</b></div>
+        <div>Price paid<b>{{ booking.price_paid|money }}</b></div>
+    </div>
+    {% if booking.status == 'PENDING' %}
+    <form method="post" action="{{ url_for('booking_action', booking_id=booking.booking_id, action='confirm') }}" class="inline">
+        <button class="btn">Confirm and pay</button>
+    </form>
+    {% endif %}
+    {% if booking.status != 'CANCELLED' %}
+    <form method="post" action="{{ url_for('booking_action', booking_id=booking.booking_id, action='cancel') }}" class="inline">
+        <button class="btn btn-danger">Cancel booking</button>
+    </form>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h2>Status history</h2>
+    <table>
+        <tr><th>Time</th><th>From</th><th>To</th></tr>
+        {% for h in history %}
+        <tr><td>{{ h.changed_at|dt }}</td><td>{{ h.old_status or '—' }}</td><td>{{ h.new_status }}</td></tr>
+        {% endfor %}
+    </table>
+</section>
+{% endblock %}

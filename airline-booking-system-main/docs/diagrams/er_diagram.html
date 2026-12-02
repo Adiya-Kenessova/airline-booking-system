@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ER diagram</title>
+<style>
+    body { margin: 0; background: #fff; font-family: "Liberation Sans", Arial, sans-serif; }
+    .canvas { position: relative; width: 1200px; height: 660px; }
+    svg { position: absolute; inset: 0; }
+    .entity { position: absolute; width: 300px; border: 2px solid #1f3b63; border-radius: 6px; background: #fff; font-size: 14px; }
+    .entity h3 { margin: 0; padding: 8px 10px; background: #1f3b63; color: #fff; font-size: 16px; text-align: center; }
+    .entity ul { list-style: none; margin: 0; padding: 6px 10px; }
+    .entity li { display: flex; justify-content: space-between; padding: 2px 0; border-bottom: 1px dashed #e2e8f0; }
+    .entity li:last-child { border-bottom: 0; }
+    .key { font-weight: 700; }
+    .pk { color: #b45309; }
+    .fk { color: #1d4ed8; }
+    .type { color: #64748b; font-size: 12px; }
+    .label { font-size: 15px; font-weight: 700; fill: #111827; }
+    .rel { font-size: 13px; fill: #374151; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="canvas">
+<svg width="1200" height="660">
+    <line x1="330" y1="120" x2="450" y2="120" stroke="#1f3b63" stroke-width="2"/>
+    <text class="label" x="336" y="112">1</text><text class="label" x="434" y="112">N</text>
+    <text class="rel" x="345" y="140">origin</text>
+
+    <line x1="330" y1="190" x2="450" y2="190" stroke="#1f3b63" stroke-width="2"/>
+    <text class="label" x="336" y="182">1</text><text class="label" x="434" y="182">N</text>
+    <text class="rel" x="345" y="210">destination</text>
+
+    <line x1="750" y1="150" x2="870" y2="150" stroke="#1f3b63" stroke-width="2"/>
+    <text class="label" x="756" y="142">N</text><text class="label" x="854" y="142">1</text>
+    <text class="rel" x="775" y="170">operated by</text>
+
+    <line x1="600" y1="237" x2="600" y2="430" stroke="#1f3b63" stroke-width="2"/>
+    <text class="label" x="608" y="258">1</text><text class="label" x="608" y="425">N</text>
+    <text class="rel" x="615" y="340">has</text>
+
+    <line x1="330" y1="540" x2="450" y2="540" stroke="#1f3b63" stroke-width="2"/>
+    <text class="label" x="336" y="532">1</text><text class="label" x="434" y="532">N</text>
+    <text class="rel" x="360" y="560">makes</text>
+
+    <line x1="750" y1="560" x2="870" y2="560" stroke="#1f3b63" stroke-width="2"/>
+    <text class="label" x="756" y="552">1</text><text class="label" x="854" y="552">N</text>
+    <text class="rel" x="775" y="580">audited in</text>
+</svg>
+
+<div class="entity" style="left:30px; top:60px;">
+    <h3>airports</h3>
+    <ul>
+        <li><span class="key pk">PK airport_code</span><span class="type">CHAR(3)</span></li>
+        <li><span>airport_name</span><span class="type">VARCHAR(100)</span></li>
+        <li><span>city</span><span class="type">VARCHAR(50)</span></li>
+        <li><span>country</span><span class="type">VARCHAR(50)</span></li>
+    </ul>
+</div>
+
+<div class="entity" style="left:450px; top:40px;">
+    <h3>flights</h3>
+    <ul>
+        <li><span class="key pk">PK flight_id</span><span class="type">SERIAL</span></li>
+        <li><span class="key fk">FK origin_code</span><span class="type">CHAR(3)</span></li>
+        <li><span class="key fk">FK destination_code</span><span class="type">CHAR(3)</span></li>
+        <li><span class="key fk">FK plane_id</span><span class="type">INT</span></li>
+        <li><span>departure_time</span><span class="type">TIMESTAMP</span></li>
+        <li><span>arrival_time</span><span class="type">TIMESTAMP</span></li>
+        <li><span>base_price</span><span class="type">NUMERIC(10,2)</span></li>
+    </ul>
+</div>
+
+<div class="entity" style="left:870px; top:70px;">
+    <h3>airplanes</h3>
+    <ul>
+        <li><span class="key pk">PK plane_id</span><span class="type">SERIAL</span></li>
+        <li><span>model</span><span class="type">VARCHAR(50)</span></li>
+        <li><span>total_seats</span><span class="type">INT</span></li>
+        <li><span>status</span><span class="type">VARCHAR(20)</span></li>
+    </ul>
+</div>
+
+<div class="entity" style="left:30px; top:450px;">
+    <h3>passengers</h3>
+    <ul>
+        <li><span class="key pk">PK passenger_id</span><span class="type">SERIAL</span></li>
+        <li><span>full_name</span><span class="type">VARCHAR(100)</span></li>
+        <li><span class="key">UQ passport_num</span><span class="type">VARCHAR(20)</span></li>
+        <li><span>email</span><span class="type">VARCHAR(100)</span></li>
+        <li><span>phone</span><span class="type">VARCHAR(20)</span></li>
+        <li><span>created_at</span><span class="type">TIMESTAMP</span></li>
+    </ul>
+</div>
+
+<div class="entity" style="left:450px; top:430px;">
+    <h3>bookings</h3>
+    <ul>
+        <li><span class="key pk">PK booking_id</span><span class="type">SERIAL</span></li>
+        <li><span class="key fk">FK passenger_id</span><span class="type">INT</span></li>
+        <li><span class="key fk">FK flight_id</span><span class="type">INT</span></li>
+        <li><span>seat_number</span><span class="type">VARCHAR(4)</span></li>
+        <li><span>booking_date</span><span class="type">DATE</span></li>
+        <li><span>price_paid</span><span class="type">NUMERIC(10,2)</span></li>
+        <li><span>status</span><span class="type">VARCHAR(20)</span></li>
+    </ul>
+</div>
+
+<div class="entity" style="left:870px; top:460px;">
+    <h3>booking_logs</h3>
+    <ul>
+        <li><span class="key pk">PK log_id</span><span class="type">SERIAL</span></li>
+        <li><span class="key fk">FK booking_id</span><span class="type">INT</span></li>
+        <li><span>old_status</span><span class="type">VARCHAR(20)</span></li>
+        <li><span>new_status</span><span class="type">VARCHAR(20)</span></li>
+        <li><span>changed_at</span><span class="type">TIMESTAMP</span></li>
+        <li><span>changed_by</span><span class="type">VARCHAR(63)</span></li>
+    </ul>
+</div>
+</div>
+</body>
+</html>

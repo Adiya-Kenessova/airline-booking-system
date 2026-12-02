@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h1>My bookings</h1>
+    <table>
+        <tr><th>Booking</th><th>Route</th><th>Departure</th><th>Seat</th><th>Price</th><th>Status</th></tr>
+        {% for b in bookings %}
+        <tr>
+            <td><a href="{{ url_for('booking', booking_id=b.booking_id) }}">#{{ b.booking_id }}</a></td>
+            <td>{{ b.origin_code }} → {{ b.destination_code }}</td>
+            <td>{{ b.departure_time|dt }}</td>
+            <td>{{ b.seat_number }}</td>
+            <td>{{ b.price_paid|money }}</td>
+            <td><span class="badge {{ b.status|lower }}">{{ b.status }}</span></td>
+        </tr>
+        {% endfor %}
+    </table>
+</section>
+{% endblock %}
